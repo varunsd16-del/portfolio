@@ -1,12 +1,11 @@
 /* ===================================
-   VARUN SD - Portfolio JavaScript
-   Interactivity & Animations
+   VARUN SD - Product Engineer JavaScript
+   Interactivity & Recruiter Quick View
    =================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize all features
     initNavigation();
-    initTypingEffect();
+    initQuickViewModal();
     initScrollReveal();
     initFormHandler();
     initSmoothScroll();
@@ -20,30 +19,20 @@ function initNavigation() {
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.querySelector('.nav-links');
 
-    // Navbar scroll effect
-    let lastScroll = 0;
-
     window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
-
-        // Add scrolled class
-        if (currentScroll > 50) {
+        if (window.pageYOffset > 50) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
-
-        lastScroll = currentScroll;
     });
 
-    // Mobile menu toggle
-    if (navToggle) {
+    if (navToggle && navLinks) {
         navToggle.addEventListener('click', () => {
             navToggle.classList.toggle('active');
             navLinks.classList.toggle('active');
         });
 
-        // Close mobile menu on link click
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 navToggle.classList.remove('active');
@@ -54,66 +43,56 @@ function initNavigation() {
 }
 
 /* ===================================
-   Typing Effect
+   Recruiter Quick View Modal (⌘K)
    =================================== */
-function initTypingEffect() {
-    const typingElement = document.getElementById('typingText');
-    if (!typingElement) return;
+function initQuickViewModal() {
+    const modal = document.getElementById('quickViewModal');
+    const openBtn = document.getElementById('quickViewOpenBtn');
+    const closeBtn = document.getElementById('quickViewCloseBtn');
+    const overlay = document.getElementById('quickViewOverlay');
 
-    const roles = [
-        'Frontend Developer',
-        'Web Enthusiast',
-        'Astro & Next.js Developer',
-        'UI/UX Lover',
-        'Problem Solver'
-    ];
+    if (!modal) return;
 
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
-
-    function type() {
-        const currentRole = roles[roleIndex];
-
-        if (isDeleting) {
-            typingElement.textContent = currentRole.substring(0, charIndex - 1);
-            charIndex--;
-            typingSpeed = 50;
-        } else {
-            typingElement.textContent = currentRole.substring(0, charIndex + 1);
-            charIndex++;
-            typingSpeed = 100;
-        }
-
-        // Word complete
-        if (!isDeleting && charIndex === currentRole.length) {
-            isDeleting = true;
-            typingSpeed = 2000; // Pause at end
-        }
-
-        // Word deleted
-        if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            typingSpeed = 500; // Pause before next word
-        }
-
-        setTimeout(type, typingSpeed);
+    function openModal() {
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
     }
 
-    // Start typing
-    setTimeout(type, 1000);
+    function closeModal() {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (overlay) overlay.addEventListener('click', closeModal);
+
+    // Keyboard shortcut: Cmd + K or Ctrl + K / Escape
+    window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+            e.preventDefault();
+            if (modal.classList.contains('active')) {
+                closeModal();
+            } else {
+                openModal();
+            }
+        }
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
 }
 
 /* ===================================
    Scroll Reveal Animations
    =================================== */
 function initScrollReveal() {
-    // Add reveal class to elements
     const revealElements = document.querySelectorAll(
-        '.section-header, .about-content, .skills-container, .timeline-item, ' +
-        '.project-card, .cert-card, .leadership-card, .contact-item, .contact-form'
+        '.section-header-left, .case-study-card, .pipeline-step-card, ' +
+        '.experience-story-card, .stack-category, .lab-card, .quote-text, ' +
+        '.compact-ed-item, .compact-lead-item, .contact-box'
     );
 
     revealElements.forEach(el => el.classList.add('reveal'));
@@ -126,7 +105,7 @@ function initScrollReveal() {
         });
     }, {
         threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        rootMargin: '0px 0px -40px 0px'
     });
 
     revealElements.forEach(el => observer.observe(el));
@@ -145,32 +124,16 @@ function initFormHandler() {
         const submitBtn = form.querySelector('button[type="submit"]');
         const originalContent = submitBtn.innerHTML;
 
-        // Loading state
-        submitBtn.innerHTML = `
-            <span>Sending...</span>
-            <svg class="spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" opacity="0.25"/>
-                <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
-            </svg>
-        `;
+        submitBtn.innerHTML = `<span>SENDING...</span>`;
         submitBtn.disabled = true;
 
-        // Simulate form submission (replace with actual endpoint)
-        await new Promise(resolve => setTimeout(resolve, 1500));
+        await new Promise(resolve => setTimeout(resolve, 1200));
 
-        // Success state
-        submitBtn.innerHTML = `
-            <span>Message Sent!</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20 6 9 17 4 12"/>
-            </svg>
-        `;
-        submitBtn.style.background = 'linear-gradient(135deg, #22c55e, #10b981)';
+        submitBtn.innerHTML = `<span>MESSAGE SENT!</span>`;
+        submitBtn.style.background = '#22c55e';
 
-        // Reset form
         form.reset();
 
-        // Reset button after delay
         setTimeout(() => {
             submitBtn.innerHTML = originalContent;
             submitBtn.style.background = '';
@@ -185,8 +148,10 @@ function initFormHandler() {
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const target = document.querySelector(href);
             if (target) {
                 target.scrollIntoView({
                     behavior: 'smooth',
@@ -197,16 +162,3 @@ function initSmoothScroll() {
     });
 }
 
-/* ===================================
-   Utility: Add CSS for spinner
-   =================================== */
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes spin {
-        to { transform: rotate(360deg); }
-    }
-    .spinner {
-        animation: spin 1s linear infinite;
-    }
-`;
-document.head.appendChild(style);

@@ -5,16 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Varun SD - Frontend Developer specializing in Astro, Next.js, and modern web technologies. Building exceptional digital experiences.">
-    <meta name="keywords" content="Frontend Developer, Web Developer, Astro, Next.js, JavaScript, React, Portfolio">
+        content="Varun SD - Software Engineer & Product Builder. Full-stack products, AI-powered SaaS, and production systems using React, Next.js, TypeScript, Node.js, and PostgreSQL.">
+    <meta name="keywords"
+        content="Software Engineer, Product Engineer, Full-Stack Developer, Next.js, React, TypeScript, Node.js, PostgreSQL, AI SaaS, Varun SD">
     <meta name="author" content="Varun SD">
-    <title>Varun SD | Frontend Developer</title>
+    <title>Varun SD | Software Engineer & AI Builder</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
     <!-- Styles -->
@@ -22,178 +23,721 @@
 </head>
 
 <body>
-    <!-- Animated Background -->
+    <!-- Animated Background Grid / Ambient Glow -->
     <div class="bg-gradient"></div>
-    <div class="bg-grid"></div>
 
-    <!-- Navigation -->
+    <!-- Navigation Bar -->
     <nav class="nav" id="navbar">
         <div class="nav-container">
             <a href="#" class="nav-logo">
-                <span class="logo-text">V</span>
-                <span class="logo-dot"></span>
+                <span class="logo-text">VARUN SD</span>
+                <span class="logo-status-dot"></span>
             </a>
             <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#work">WORK</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#lab">LAB</a></li>
+                <li><a href="Varun_SD_SDE_Resume.pdf" target="_blank" class="nav-resume-link">RESUME ↗</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-right">
+                <span class="availability-badge"><span class="badge-dot"></span> AVAILABLE</span>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Floating Quick View Trigger Button -->
+    <button class="quick-view-floating-btn" id="quickViewOpenBtn" title="Quick recruiter overview (Cmd + K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span>QUICK VIEW</span>
+        <kbd class="kbd-shortcut">⌘K</kbd>
+    </button>
+
+    <!-- Recruiter Quick View Drawer Modal -->
+    <div class="quick-view-modal" id="quickViewModal" aria-hidden="true">
+        <div class="quick-view-overlay" id="quickViewOverlay"></div>
+        <div class="quick-view-dialog">
+            <div class="quick-view-header">
+                <div>
+                    <h3 class="quick-view-name">VARUN SD</h3>
+                    <p class="quick-view-title">Software Engineer / AI & Full-Stack Builder</p>
+                </div>
+                <button class="quick-view-close" id="quickViewCloseBtn" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="quick-view-body">
+                <div class="quick-view-stat-row">
+                    <div class="qv-stat">
+                        <span class="qv-stat-val">SDE Intern</span>
+                        <span class="qv-stat-lbl">YBONE Technologies</span>
+                    </div>
+                    <div class="qv-stat">
+                        <span class="qv-stat-val">6+ Products</span>
+                        <span class="qv-stat-lbl">Deployed to Production</span>
+                    </div>
+                    <div class="qv-stat">
+                        <span class="qv-stat-val">MCA '26</span>
+                        <span class="qv-stat-lbl">SASTRA University</span>
+                    </div>
+                </div>
+
+                <div class="quick-view-section">
+                    <h4>CORE STACK</h4>
+                    <div class="qv-tags">
+                        <span>React</span>
+                        <span>Next.js</span>
+                        <span>TypeScript</span>
+                        <span>Flutter</span>
+                        <span>Node.js</span>
+                        <span>PostgreSQL</span>
+                        <span>REST APIs</span>
+                        <span>OpenAI</span>
+                        <span>Gemini</span>
+                        <span>Claude</span>
+                        <span>Azure</span>
+                    </div>
+                </div>
+
+                <div class="quick-view-section">
+                    <h4>HIGHLIGHTS</h4>
+                    <ul class="qv-highlights">
+                        <li>Built and shipped SpotNXT AI SaaS modules, integrating OpenAI/Gemini APIs for ad analytics.</li>
+                        <li>Built full-stack AI HR SaaS with automated document processing & JWT approval workflows.</li>
+                        <li>Designed SOLBE ERP manufacturing system covering HR, inventory, finance, and logistics.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="quick-view-footer">
+                <a href="Varun_SD_SDE_Resume.pdf" download="Varun_SD_SDE_Resume.pdf" class="btn btn-primary btn-full">
+                    <span>DOWNLOAD RESUME PDF ↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
     <section class="hero" id="hero">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                Available for opportunities
-            </div>
-            <h1 class="hero-title">
-                <span class="title-hello">Hello, I'm</span>
-                <span class="title-name">Varun SD</span>
+        <div class="hero-tech-bg">
+            <div class="grid-line horizontal h1"></div>
+            <div class="grid-line horizontal h2"></div>
+            <div class="grid-line vertical v1"></div>
+            <div class="grid-line vertical v2"></div>
+            <div class="tech-node n1"></div>
+            <div class="tech-node n2"></div>
+            <div class="tech-node n3"></div>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-pre-title">VARUN SD &mdash; SOFTWARE ENGINEER / AI BUILDER</div>
+            <h1 class="hero-headline">
+                I BUILD SOFTWARE<br>
+                <span class="hero-headline-accent">THAT SHIPS.</span>
             </h1>
-            <div class="hero-subtitle">
-                <span class="typing-text" id="typingText"></span>
-                <span class="cursor">|</span>
-            </div>
-            <p class="hero-description">
-                Entry-level MCA graduate passionate about building exceptional digital experiences
-                using modern web technologies. Currently crafting AI-powered campaign modules at
-                <span class="highlight">YBONE Technologies</span>.
+            <p class="hero-tagline">
+                Full-stack products, AI-powered SaaS, and production systems built for speed, performance, and scale.
             </p>
-            <div class="hero-cta">
-                <a href="#projects" class="btn btn-primary">
-                    <span>View My Work</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+            <div class="hero-cta-group">
+                <a href="#work" class="btn btn-primary">
+                    <span>VIEW SELECTED WORK</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </a>
-                <a href="assets/resume.pdf" download="Varun_SD_Resume.pdf" class="btn btn-secondary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                        <polyline points="7 10 12 15 17 10" />
-                        <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span>Download Resume</span>
-                </a>
-                <a href="#contact" class="btn btn-secondary">
-                    <span>Get In Touch</span>
+                <a href="Varun_SD_SDE_Resume.pdf" target="_blank" class="btn btn-secondary">
+                    <span>RESUME ↗</span>
                 </a>
             </div>
-            <div class="hero-socials">
-                <a href="https://linkedin.com/in/varun-shanmugasundaram" target="_blank" rel="noopener"
-                    aria-label="LinkedIn" class="social-link">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                    </svg>
-                </a>
-                <a href="mailto:varun.sd16@gmail.com" aria-label="Email" class="social-link">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="4" width="20" height="16" rx="2" />
-                        <path d="M22 7L12 13L2 7" />
-                    </svg>
-                </a>
-                <a href="https://github.com/varunsd16-del" target="_blank" rel="noopener" aria-label="GitHub"
-                    class="social-link">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                </a>
-                <a href="tel:+916374776992" aria-label="Phone" class="social-link">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path
-                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                </a>
+            <div class="hero-scroll-prompt">
+                <span>SCROLL TO EXPLORE</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section about" id="about">
+    <!-- SECTION 2: SELECTED WORK (PROJECTS FIRST) -->
+    <section class="section work-section" id="work">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">About Me</span>
-                <h2 class="section-title">Crafting Digital Excellence</h2>
+            <div class="section-header-left">
+                <span class="section-num">01 /</span>
+                <h2 class="section-title">SELECTED WORK</h2>
+                <p class="section-subtitle">Case studies of production software, AI SaaS platforms, and full-stack systems I've built and deployed.</p>
             </div>
-            <div class="about-grid">
-                <div class="about-content">
-                    <p class="about-text">
-                        I'm a <strong>Frontend Developer</strong> currently pursuing my Master's in Computer
-                        Applications
-                        at SASTRA Deemed University. My passion lies in creating responsive, performant,
-                        and visually stunning web applications using modern frameworks like
-                        <span class="highlight">Astro</span> and <span class="highlight">Next.js</span>.
+
+            <div class="case-studies-list">
+                <!-- Case Study 01: SpotNXT -->
+                <article class="case-study-card">
+                    <div class="case-study-grid">
+                        <div class="case-study-visual">
+                            <div class="browser-mockup">
+                                <div class="browser-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="browser-url">spotnxt.com</span>
+                                </div>
+                                <div class="browser-body img-body">
+                                    <img src="spotnxt_website.jpg" alt="SpotNXT AI SaaS Platform" class="case-study-img">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="case-study-info">
+                            <div class="cs-num">PROJECT 01</div>
+                            <h3 class="cs-title">SpotNXT AI SaaS Platform</h3>
+                            <p class="cs-tagline">AI-Enabled Digital Advertising Analytics & Campaign Intelligence</p>
+                            <p class="cs-desc">
+                                Contributed end-to-end to SpotNXT AI at YBONE Technologies. Engineered responsive Campaign AI agent UI modules, integrated LLM APIs (OpenAI, Gemini, Claude) for real-time campaign recommendation engines, and deployed production releases on Azure cloud.
+                            </p>
+                            <div class="cs-architecture-notes">
+                                <strong>Engineering Highlights:</strong>
+                                <ul>
+                                    <li>Built Campaign AI Agent interface using React, Next.js & TypeScript</li>
+                                    <li>Integrated multi-model LLM fallback pipeline for ad insights</li>
+                                    <li>Managed PostgreSQL backend schemas and Azure cloud workflows</li>
+                                </ul>
+                            </div>
+                            <div class="cs-tech-stack">
+                                <span>React</span>
+                                <span>Next.js</span>
+                                <span>TypeScript</span>
+                                <span>Node.js</span>
+                                <span>OpenAI</span>
+                                <span>Azure</span>
+                            </div>
+                            <div class="cs-actions">
+                                <a href="https://spotnxt.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                                    <span>LIVE DEMO ↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 02: AI HR SaaS -->
+                <article class="case-study-card">
+                    <div class="case-study-grid">
+                        <div class="case-study-visual">
+                            <div class="browser-mockup">
+                                <div class="browser-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="browser-url">hr-ai-saas.internal</span>
+                                </div>
+                                <div class="browser-body hr-preview">
+                                    <div class="mockup-header-bar">
+                                        <span class="mock-brand">AI HR Onboarding SaaS</span>
+                                        <span class="mock-badge">FULL STACK</span>
+                                    </div>
+                                    <div class="mockup-hr-flow">
+                                        <div class="hr-step done">
+                                            <span class="step-num">01</span> Document Uploaded
+                                        </div>
+                                        <div class="hr-step active">
+                                            <span class="step-num">02</span> Gemini AI Data Extraction...
+                                        </div>
+                                        <div class="hr-step pending">
+                                            <span class="step-num">03</span> JWT Approval & Verification
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="case-study-info">
+                            <div class="cs-num">PROJECT 02</div>
+                            <h3 class="cs-title">AI-Powered Employee Onboarding & HR SaaS</h3>
+                            <p class="cs-tagline">Automated Employee Document Processing & Multi-Level Workflow Engine</p>
+                            <p class="cs-desc">
+                                Architected and shipped a full-stack SaaS product from zero to deployment. Built document data extraction using Gemini AI API, designed Prisma/PostgreSQL relational schemas, and implemented secure JWT authentication with multi-level role authorization.
+                            </p>
+                            <div class="cs-architecture-notes">
+                                <strong>Engineering Highlights:</strong>
+                                <ul>
+                                    <li>Automated HR document parsing using Gemini LLM API</li>
+                                    <li>Relational DB schema designed with Prisma & PostgreSQL</li>
+                                    <li>JWT authentication & multi-tenant access control</li>
+                                </ul>
+                            </div>
+                            <div class="cs-tech-stack">
+                                <span>Next.js</span>
+                                <span>Node.js</span>
+                                <span>PostgreSQL</span>
+                                <span>Prisma</span>
+                                <span>Gemini AI</span>
+                                <span>JWT</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 03: SOLBE ERP -->
+                <article class="case-study-card">
+                    <div class="case-study-grid">
+                        <div class="case-study-visual">
+                            <div class="browser-mockup">
+                                <div class="browser-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="browser-url">solbe-erp.enterprise</span>
+                                </div>
+                                <div class="browser-body img-body">
+                                    <img src="solbe_erp.jpg" alt="SOLBE ERP & Manufacturing System" class="case-study-img">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="case-study-info">
+                            <div class="cs-num">PROJECT 03</div>
+                            <h3 class="cs-title">SOLBE ERP & Manufacturing System</h3>
+                            <p class="cs-tagline">Full-Scale Enterprise Resource Planning Platform</p>
+                            <p class="cs-desc">
+                                Built an enterprise application powering HR, finance, inventory management, purchasing, sales, and logistics. Integrated decoupled REST APIs, microservices communication, and relational database queries for real-time inventory tracking.
+                            </p>
+                            <div class="cs-architecture-notes">
+                                <strong>Engineering Highlights:</strong>
+                                <ul>
+                                    <li>Modular microservice architecture for 6 enterprise business units</li>
+                                    <li>High-throughput REST APIs and complex PostgreSQL joins</li>
+                                    <li>Real-time inventory flow monitoring & financial reporting</li>
+                                </ul>
+                            </div>
+                            <div class="cs-tech-stack">
+                                <span>Next.js</span>
+                                <span>Node.js</span>
+                                <span>PostgreSQL</span>
+                                <span>REST APIs</span>
+                                <span>Enterprise DB</span>
+                            </div>
+                            <div class="cs-actions">
+                                <a href="https://erp.solbesolar.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                                    <span>LIVE DEMO ↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 04: RP Traders -->
+                <article class="case-study-card">
+                    <div class="case-study-grid">
+                        <div class="case-study-visual">
+                            <div class="browser-mockup">
+                                <div class="browser-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="browser-url">rptraders-ac.service</span>
+                                </div>
+                                <div class="browser-body img-body">
+                                    <img src="rptraders_app.jpeg" alt="RP Traders AC Service Management App" class="case-study-img">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="case-study-info">
+                            <div class="cs-num">PROJECT 04</div>
+                            <h3 class="cs-title">RP Traders — AC Service Management App</h3>
+                            <p class="cs-tagline">Centralized Service Request & Technician Dispatch Platform</p>
+                            <p class="cs-desc">
+                                A centralized AC service management platform where users submit service requests and raise complaints, while admins assign technicians and track every service workflow from initial request through completion.
+                            </p>
+                            <div class="cs-architecture-notes">
+                                <strong>Engineering Highlights:</strong>
+                                <ul>
+                                    <li>Role-based access control for Users, Admins, and Technicians</li>
+                                    <li>End-to-end complaint lifecycle & technician dispatch system</li>
+                                    <li>Real-time service status updates from request to completion</li>
+                                    <li>RESTful Node.js APIs backed by relational PostgreSQL data models</li>
+                                </ul>
+                            </div>
+                            <div class="cs-tech-stack">
+                                <span>Next.js</span>
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>PostgreSQL</span>
+                                <span>REST APIs</span>
+                                <span>Role-Based Auth</span>
+                            </div>
+                            <div class="cs-actions">
+                                <a href="https://play.google.com/store/apps/details?id=com.yesyescabs.rptraders&pcampaignid=web_share" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                                    <span>PLAY STORE ↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case Study 05: YES YES Cabs -->
+                <article class="case-study-card">
+                    <div class="case-study-grid">
+                        <div class="case-study-visual">
+                            <div class="browser-mockup">
+                                <div class="browser-header">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                    <span class="browser-url">yesyescabs.in</span>
+                                </div>
+                                <div class="browser-body img-body">
+                                    <img src="yesyescabs_website.jpg" alt="YES YES Cabs Local Taxi Platform" class="case-study-img">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="case-study-info">
+                            <div class="cs-num">PROJECT 05</div>
+                            <h3 class="cs-title">YES YES Cabs — Local Taxi & Travel Platform</h3>
+                            <p class="cs-tagline">Production Web Platform & Local SEO Conversion Engine</p>
+                            <p class="cs-desc">
+                                A production-focused website built to improve local search visibility and customer conversion for a Trichy-based taxi business. Built for high organic search rankings, fast mobile booking workflows, and conversion optimization.
+                            </p>
+                            <div class="cs-architecture-notes">
+                                <strong>Engineering Highlights:</strong>
+                                <ul>
+                                    <li>Local SEO-focused architecture & programmatic meta data</li>
+                                    <li>Chennai Airport / Trichy / Srirangam targeted landing pages</li>
+                                    <li>Airport & outstation one-way cab booking flows</li>
+                                    <li>Mobile-first responsive UX optimized for high user conversion</li>
+                                </ul>
+                            </div>
+                            <div class="cs-tech-stack">
+                                <span>Next.js</span>
+                                <span>React</span>
+                                <span>TypeScript</span>
+                                <span>Local SEO</span>
+                                <span>Responsive UX</span>
+                            </div>
+                            <div class="cs-actions">
+                                <a href="https://yesyescabs.com/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                                    <span>LIVE DEMO ↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: HOW I BUILD (ENGINEERING PIPELINE STORY) -->
+    <section class="section build-pipeline-section" id="pipeline">
+        <div class="container">
+            <div class="section-header-left">
+                <span class="section-num">02 /</span>
+                <h2 class="section-title">HOW I BUILD</h2>
+                <p class="section-subtitle">My product engineering lifecycle from ambiguous idea to resilient production deployment.</p>
+            </div>
+
+            <div class="pipeline-visual-flow">
+                <div class="pipe-node">
+                    <span class="pipe-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                    </span>
+                    <span class="pipe-title">01 / IDEA</span>
+                </div>
+                <div class="pipe-arrow">&rarr;</div>
+                <div class="pipe-node">
+                    <span class="pipe-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </span>
+                    <span class="pipe-title">02 / ARCHITECT</span>
+                </div>
+                <div class="pipe-arrow">&rarr;</div>
+                <div class="pipe-node">
+                    <span class="pipe-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </span>
+                    <span class="pipe-title">03 / BUILD</span>
+                </div>
+                <div class="pipe-arrow">&rarr;</div>
+                <div class="pipe-node">
+                    <span class="pipe-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+                    </span>
+                    <span class="pipe-title">04 / AI & APIs</span>
+                </div>
+                <div class="pipe-arrow">&rarr;</div>
+                <div class="pipe-node">
+                    <span class="pipe-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                    </span>
+                    <span class="pipe-title">05 / DEPLOY</span>
+                </div>
+                <div class="pipe-arrow">&rarr;</div>
+                <div class="pipe-node active">
+                    <span class="pipe-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </span>
+                    <span class="pipe-title">06 / PRODUCTION</span>
+                </div>
+            </div>
+
+            <div class="pipeline-steps-grid">
+                <div class="pipeline-step-card">
+                    <span class="step-code">STEP 01</span>
+                    <h4>Understand & Prototype</h4>
+                    <p>Deconstruct evolving requirements into modular system architectures, user flows, and clear API boundaries.</p>
+                </div>
+                <div class="pipeline-step-card">
+                    <span class="step-code">STEP 02</span>
+                    <h4>Database & API Design</h4>
+                    <p>Design normalized relational PostgreSQL schemas, Prisma models, and RESTful endpoint specifications.</p>
+                </div>
+                <div class="pipeline-step-card">
+                    <span class="step-code">STEP 03</span>
+                    <h4>Full-Stack Implementation</h4>
+                    <p>Develop responsive component systems with React/Next.js/TypeScript backed by Node.js microservices.</p>
+                </div>
+                <div class="pipeline-step-card">
+                    <span class="step-code">STEP 04</span>
+                    <h4>AI Integration & Testing</h4>
+                    <p>Integrate LLM APIs (OpenAI, Gemini, Claude), write unit checks, handle edge cases, and debug endpoints.</p>
+                </div>
+                <div class="pipeline-step-card">
+                    <span class="step-code">STEP 05</span>
+                    <h4>Cloud Deployment</h4>
+                    <p>Deploy application releases to Microsoft Azure and Cloudflare with continuous integration workflows.</p>
+                </div>
+                <div class="pipeline-step-card">
+                    <span class="step-code">STEP 06</span>
+                    <h4>Production Support & Scale</h4>
+                    <p>Monitor live applications, optimize database queries, address user feedback, and maintain 99.9% uptime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: EXPERIENCE STORY -->
+    <section class="section experience-section" id="experience">
+        <div class="container">
+            <div class="section-header-left">
+                <span class="section-num">03 /</span>
+                <h2 class="section-title">WORK EXPERIENCE</h2>
+            </div>
+
+            <div class="experience-story-card">
+                <div class="exp-header-row">
+                    <div>
+                        <span class="exp-badge">DEC 2025 &mdash; PRESENT</span>
+                        <h3 class="exp-role">Software Development Engineer (SDE) Intern</h3>
+                        <p class="exp-company">YBONE Technologies &mdash; SpotNXT AI SaaS Platform</p>
+                    </div>
+                </div>
+
+                <div class="exp-story-pipeline">
+                    <div class="exp-flow-step">
+                        <span class="ef-tag">PRODUCT</span>
+                        <p>Own features end-to-end on a fast-paced SaaS product team from concept through production support.</p>
+                    </div>
+                    <div class="exp-flow-step">
+                        <span class="ef-tag">FRONTEND</span>
+                        <p>Built polished, high-performance web applications using React, Next.js, TypeScript, and JavaScript.</p>
+                    </div>
+                    <div class="exp-flow-step">
+                        <span class="ef-tag">AI / LLM</span>
+                        <p>Integrated OpenAI, Gemini, and Claude APIs to deliver automated campaign insights and recommendation engines.</p>
+                    </div>
+                    <div class="exp-flow-step">
+                        <span class="ef-tag">BACKEND</span>
+                        <p>Developed supporting Node.js services, REST APIs, and managed PostgreSQL databases.</p>
+                    </div>
+                    <div class="exp-flow-step">
+                        <span class="ef-tag">PRODUCTION</span>
+                        <p>Deployed application releases on Microsoft Azure and supported live production environments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: ENGINEERING STACK -->
+    <section class="section stack-section" id="stack">
+        <div class="container">
+            <div class="section-header-left">
+                <span class="section-num">04 /</span>
+                <h2 class="section-title">ENGINEERING STACK</h2>
+                <p class="section-subtitle">Core technologies I use daily to build production applications.</p>
+            </div>
+
+            <div class="stack-categories-grid">
+                <div class="stack-category">
+                    <div class="stack-cat-header">
+                        <span class="stack-cat-code">01</span>
+                        <h3>FRONTEND & MOBILE</h3>
+                    </div>
+                    <div class="stack-items">
+                        <span class="stack-pill">React.js</span>
+                        <span class="stack-pill">Next.js</span>
+                        <span class="stack-pill">TypeScript</span>
+                        <span class="stack-pill">JavaScript</span>
+                        <span class="stack-pill">Flutter</span>
+                        <span class="stack-pill">Astro</span>
+                        <span class="stack-pill">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <div class="stack-category">
+                    <div class="stack-cat-header">
+                        <span class="stack-cat-code">02</span>
+                        <h3>BACKEND & DATA</h3>
+                    </div>
+                    <div class="stack-items">
+                        <span class="stack-pill">Node.js</span>
+                        <span class="stack-pill">REST APIs</span>
+                        <span class="stack-pill">PostgreSQL</span>
+                        <span class="stack-pill">Prisma ORM</span>
+                    </div>
+                </div>
+
+                <div class="stack-category">
+                    <div class="stack-cat-header">
+                        <span class="stack-cat-code">03</span>
+                        <h3>AI & LLM</h3>
+                    </div>
+                    <div class="stack-items">
+                        <span class="stack-pill">OpenAI API</span>
+                        <span class="stack-pill">Gemini API</span>
+                        <span class="stack-pill">Claude API</span>
+                        <span class="stack-pill">LLM Integrations</span>
+                    </div>
+                </div>
+
+                <div class="stack-category">
+                    <div class="stack-cat-header">
+                        <span class="stack-cat-code">04</span>
+                        <h3>INFRASTRUCTURE</h3>
+                    </div>
+                    <div class="stack-items">
+                        <span class="stack-pill">Microsoft Azure</span>
+                        <span class="stack-pill">Cloudflare</span>
+                        <span class="stack-pill">Git / GitHub</span>
+                        <span class="stack-pill">Agile / Scrum</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: LAB & EXPERIMENTS -->
+    <section class="section lab-section" id="lab">
+        <div class="container">
+            <div class="section-header-left">
+                <span class="section-num">05 /</span>
+                <h2 class="section-title">THE LAB</h2>
+                <p class="section-subtitle">Side projects, AI experiments, and web application prototypes.</p>
+            </div>
+
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <span class="lab-tag">AI EXPERIMENT</span>
+                    <h4>Document Intelligence Extraction</h4>
+                    <p>Automated OCR and structured JSON data parsing using Gemini AI vision models.</p>
+                    <span class="lab-tech">Node.js &middot; Gemini API</span>
+                </div>
+
+                <div class="lab-card">
+                    <span class="lab-tag">FULL STACK MODULE</span>
+                    <h4>JWT Access & Role Control</h4>
+                    <p>Reusable authentication middleware with multi-tenant role authorization and refresh tokens.</p>
+                    <span class="lab-tech">Express &middot; JWT &middot; PostgreSQL</span>
+                </div>
+
+                <div class="lab-card">
+                    <span class="lab-tag">SERVICE APP</span>
+                    <h4>RP Traders AC Service Manager</h4>
+                    <p>Centralized AC service requests, complaint tracking, and admin technician dispatch system.</p>
+                    <span class="lab-tech">Next.js &middot; React &middot; PostgreSQL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: ABOUT & PHILOSOPHY -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-header-left">
+                <span class="section-num">06 /</span>
+                <h2 class="section-title">ABOUT & PHILOSOPHY</h2>
+            </div>
+
+            <div class="about-philosophy-grid">
+                <div class="philosophy-quote-card">
+                    <h3 class="quote-text">
+                        "I like turning ambiguous ideas into software people can actually use."
+                    </h3>
+                    <p class="quote-sub">
+                        My background combines formal Computer Applications studies (MCA & BCA) with real-world SaaS product engineering. Whether it's integrating LLMs into ad analytics or building enterprise ERP modules, I focus on shipping clean, resilient software.
                     </p>
-                    <p class="about-text">
-                        Currently working at <strong>YBONE Technologies</strong>, I'm building AI-powered campaign
-                        modules, collaborating with cross-functional teams, and deploying applications on
-                        <span class="highlight">Microsoft Azure</span>.
-                    </p>
-                    <div class="about-stats">
-                        <div class="stat-item">
-                            <span class="stat-number">3+</span>
-                            <span class="stat-label">Projects Shipped</span>
+                </div>
+                <div class="philosophy-points">
+                    <div class="ph-point">
+                        <strong>Product Mindset</strong>
+                        <p>I build with the end-user in mind &mdash; prioritizing clean UX, speed, and real business outcomes over unnecessary complexity.</p>
+                    </div>
+                    <div class="ph-point">
+                        <strong>Continuous Improvement</strong>
+                        <p>Fast learner who adapts quickly to changing tech stacks, modern AI-assisted engineering workflows, and team practices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: EDUCATION & LEADERSHIP (COMPACT) -->
+    <section class="section ed-lead-section" id="education">
+        <div class="container">
+            <div class="ed-lead-grid">
+                <!-- Education Column -->
+                <div class="ed-col">
+                    <div class="section-header-left">
+                        <span class="section-num">07 /</span>
+                        <h2 class="section-title">EDUCATION</h2>
+                    </div>
+                    <div class="compact-ed-list">
+                        <div class="compact-ed-item">
+                            <span class="ed-year">2024 &mdash; 2026</span>
+                            <h4>Master of Computer Applications (MCA)</h4>
+                            <p>SASTRA Deemed University, Thanjavur</p>
                         </div>
-                        <div class="stat-item">
-                            <span class="stat-number">4</span>
-                            <span class="stat-label">Certifications</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">7.3</span>
-                            <span class="stat-label">MCA CGPA</span>
+                        <div class="compact-ed-item">
+                            <span class="ed-year">2021 &mdash; 2024</span>
+                            <h4>Bachelor of Computer Applications (BCA)</h4>
+                            <p>St. Joseph’s College (Autonomous), Tiruchirappalli</p>
                         </div>
                     </div>
                 </div>
-                <div class="skills-container">
-                    <h3 class="skills-title">Tech Stack</h3>
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <h4>Languages</h4>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">Java</span>
-                                <span class="skill-tag">JavaScript</span>
-                            </div>
+
+                <!-- Leadership Column -->
+                <div class="lead-col">
+                    <div class="section-header-left">
+                        <span class="section-num">08 /</span>
+                        <h2 class="section-title">LEADERSHIP</h2>
+                    </div>
+                    <div class="compact-lead-list">
+                        <div class="compact-lead-item">
+                            <h4>Vice President</h4>
+                            <p>Ganges Club &middot; SASTRA University</p>
                         </div>
-                        <div class="skill-category">
-                            <h4>Web Technologies</h4>
-                            <div class="skill-tags">
-                                <span class="skill-tag">HTML5</span>
-                                <span class="skill-tag">CSS3</span>
-                                <span class="skill-tag">Astro</span>
-                                <span class="skill-tag">Next.js</span>
-                            </div>
+                        <div class="compact-lead-item">
+                            <h4>Event Coordinator</h4>
+                            <p>Inter-College Technical Events</p>
                         </div>
-                        <div class="skill-category">
-                            <h4>Tools & Platforms</h4>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Git</span>
-                                <span class="skill-tag">GitHub</span>
-                                <span class="skill-tag">Azure</span>
-                                <span class="skill-tag">Power BI</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h4>Other</h4>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Linux</span>
-                                <span class="skill-tag">Unity</span>
-                                <span class="skill-tag">Canva</span>
-                            </div>
+                        <div class="compact-lead-item">
+                            <h4>Sports Captain</h4>
+                            <p>Computer Applications Department</p>
                         </div>
                     </div>
                 </div>
@@ -201,361 +745,32 @@
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section class="section experience" id="experience">
+    <!-- SECTION 9: CONTACT -->
+    <section class="section contact-section" id="contact">
         <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Experience</span>
-                <h2 class="section-title">Where I've Worked</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="marker-dot"></span>
-                        <span class="marker-line"></span>
-                    </div>
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-role">Frontend Developer</h3>
-                                <p class="timeline-company">Spotnxt Project @ YBONE Technologies</p>
-                            </div>
-                            <span class="timeline-date">Dec 2025 – Present</span>
-                        </div>
-                        <ul class="timeline-list">
-                            <li>Built and optimized user interfaces using <strong>Astro</strong> and
-                                <strong>Next.js</strong> for the Campaign AI Agent module
-                            </li>
-                            <li>Collaborated with backend and analytics teams to integrate APIs and display real-time
-                                campaign data</li>
-                            <li>Deployed and maintained the application on <strong>Microsoft Azure</strong>, gaining
-                                exposure to cloud hosting workflows</li>
-                            <li>Used Git and GitHub for version control and team-based development workflows</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span>Astro</span>
-                            <span>Next.js</span>
-                            <span>Azure</span>
-                            <span>Git</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="contact-box">
+                <span class="contact-tag">GET IN TOUCH</span>
+                <h2 class="contact-headline">HAVE A PRODUCT WORTH BUILDING?</h2>
+                <p class="contact-sub">Let's talk. I'm open to software engineering opportunities.</p>
 
-            <!-- Education Timeline -->
-            <div class="section-header" style="margin-top: 4rem;">
-                <span class="section-tag">Education</span>
-                <h2 class="section-title">Academic Journey</h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="marker-dot"></span>
-                        <span class="marker-line"></span>
-                    </div>
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-role">Master of Computer Applications (MCA)</h3>
-                                <p class="timeline-company">Sastra Deemed University, Thanjavur</p>
-                            </div>
-                            <span class="timeline-date">2024 – Present</span>
-                        </div>
-                        <p class="timeline-cgpa">CGPA: 7.3</p>
-                    </div>
+                <div class="contact-links-grid">
+                    <a href="mailto:varunsd16@gmail.com" class="contact-card">
+                        <span class="cc-lbl">EMAIL</span>
+                        <span class="cc-val">varunsd16@gmail.com</span>
+                    </a>
+                    <a href="tel:+916374776992" class="contact-card">
+                        <span class="cc-lbl">PHONE</span>
+                        <span class="cc-val">+91 6374776992</span>
+                    </a>
+                    <a href="https://linkedin.com/in/varun-shanmugasundaram" target="_blank" rel="noopener" class="contact-card">
+                        <span class="cc-lbl">LINKEDIN</span>
+                        <span class="cc-val">varun-shanmugasundaram ↗</span>
+                    </a>
+                    <a href="https://github.com/varunsd16-del" target="_blank" rel="noopener" class="contact-card">
+                        <span class="cc-lbl">GITHUB</span>
+                        <span class="cc-val">varunsd16-del ↗</span>
+                    </a>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="marker-dot"></span>
-                    </div>
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-role">Bachelor of Computer Applications (BCA)</h3>
-                                <p class="timeline-company">St. Joseph's College (Autonomous), Trichy</p>
-                            </div>
-                            <span class="timeline-date">2021 – 2024</span>
-                        </div>
-                        <p class="timeline-cgpa">CGPA: 7.8</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Projects</span>
-                <h2 class="section-title">Featured Work</h2>
-            </div>
-            <div class="projects-grid">
-                <article class="project-card featured">
-                    <div class="project-image">
-                        <div class="project-placeholder">
-                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1">
-                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                                <line x1="8" y1="21" x2="16" y2="21" />
-                                <line x1="12" y1="17" x2="12" y2="21" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-label">Featured Project</div>
-                        <h3 class="project-title">Spotnxt</h3>
-                        <p class="project-description">
-                            A comprehensive <strong>Digital Advertising Analytics Platform</strong> for campaign
-                            performance analysis and reporting workflows. Contributed to data organization,
-                            basic automation of reports, and collaborative development using Git within a SaaS
-                            environment.
-                        </p>
-                        <div class="project-tech">
-                            <span>Astro</span>
-                            <span>Next.js</span>
-                            <span>Azure</span>
-                            <span>Analytics</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://spotnxt.com/" target="_blank" rel="noopener" class="btn btn-secondary">
-                                <span>Live Demo</span>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                    <polyline points="15 3 21 3 21 9" />
-                                    <line x1="10" y1="14" x2="21" y2="3" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card featured">
-                    <div class="project-image">
-                        <div class="project-placeholder">
-                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1">
-                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                                <polyline points="9 22 9 12 15 12 15 22" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-label">Featured Project</div>
-                        <h3 class="project-title">PaySquares</h3>
-                        <p class="project-description">
-                            A <strong>Tokenised Real Estate Investment Platform</strong> with a public-facing website.
-                            Built responsive and performance-optimized UI pages with focus on SEO best practices,
-                            accessibility, and clean component-based design.
-                        </p>
-                        <div class="project-tech">
-                            <span>Astro</span>
-                            <span>SEO</span>
-                            <span>Responsive</span>
-                            <span>UI/UX</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://www.paysquares.com/" target="_blank" rel="noopener"
-                                class="btn btn-secondary">
-                                <span>Live Demo</span>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                    <polyline points="15 3 21 3 21 9" />
-                                    <line x1="10" y1="14" x2="21" y2="3" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card featured">
-                    <div class="project-image">
-                        <div class="project-placeholder">
-                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1">
-                                <path d="M6.5 6.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" />
-                                <path d="M6.5 6.5v14" />
-                                <path d="M6.5 10.5h10" />
-                                <path d="M17.5 6.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0" />
-                                <path d="M17.5 6.5v14" />
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-label">Featured Project</div>
-                        <h3 class="project-title">Gym Management System</h3>
-                        <p class="project-description">
-                            A <strong>Full-Stack Web Application</strong> to automate member registration,
-                            attendance tracking, payments, and schedule management. Designed CRUD modules
-                            that reduced manual errors by approximately <strong>40%</strong> and streamlined daily
-                            operations.
-                        </p>
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>PHP</span>
-                            <span>MySQL</span>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section class="section certifications" id="certifications">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Certifications</span>
-                <h2 class="section-title">Credentials & Achievements</h2>
-            </div>
-            <div class="certs-grid">
-                <div class="cert-card">
-                    <div class="cert-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <circle cx="12" cy="8" r="7" />
-                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                        </svg>
-                    </div>
-                    <h3 class="cert-title">JavaScript Algorithms & Data Structures</h3>
-                    <p class="cert-issuer">freeCodeCamp</p>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <circle cx="12" cy="8" r="7" />
-                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                        </svg>
-                    </div>
-                    <h3 class="cert-title">Responsive Web Design</h3>
-                    <p class="cert-issuer">freeCodeCamp</p>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <circle cx="12" cy="8" r="7" />
-                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                        </svg>
-                    </div>
-                    <h3 class="cert-title">React - The Complete Guide</h3>
-                    <p class="cert-issuer">Udemy</p>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <circle cx="12" cy="8" r="7" />
-                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                        </svg>
-                    </div>
-                    <h3 class="cert-title">Git & GitHub Essentials</h3>
-                    <p class="cert-issuer">LinkedIn Learning</p>
-                </div>
-            </div>
-
-            <!-- Leadership -->
-            <div class="section-header" style="margin-top: 4rem;">
-                <span class="section-tag">Leadership</span>
-                <h2 class="section-title">Positions of Responsibility</h2>
-            </div>
-            <div class="leadership-grid">
-                <div class="leadership-card">
-                    <div class="leadership-icon">👑</div>
-                    <h3>Vice President</h3>
-                    <p>Ganges Club</p>
-                </div>
-                <div class="leadership-card">
-                    <div class="leadership-icon">🎯</div>
-                    <h3>Event Coordinator</h3>
-                    <p>Inter-College Events</p>
-                </div>
-                <div class="leadership-card">
-                    <div class="leadership-icon">🏆</div>
-                    <h3>Sports Captain</h3>
-                    <p>CS Department, Best Player — SASTRA (2025)</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Contact</span>
-                <h2 class="section-title">Let's Build Something Together</h2>
-                <p class="section-subtitle">
-                    I'm currently looking for new opportunities. Whether you have a question
-                    or just want to say hi, I'll get back to you!
-                </p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <rect x="2" y="4" width="20" height="16" rx="2" />
-                                <path d="M22 7L12 13L2 7" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Email</h4>
-                            <a href="mailto:varun.sd16@gmail.com">varun.sd16@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path
-                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Phone</h4>
-                            <a href="tel:+916374776992">+91 6374776992</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                <circle cx="12" cy="10" r="3" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Location</h4>
-                            <p>Trichy, Tamil Nadu, India</p>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-full">
-                        <span>Send Message</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <line x1="22" y1="2" x2="11" y2="13" />
-                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                        </svg>
-                    </button>
-                </form>
             </div>
         </div>
     </section>
@@ -564,31 +779,8 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <p class="footer-text">
-                    Designed & Built by <span class="highlight">Varun SD</span>
-                </p>
-                <div class="footer-socials">
-                    <a href="https://linkedin.com/in/varun-shanmugasundaram" target="_blank" rel="noopener"
-                        aria-label="LinkedIn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                        </svg>
-                    </a>
-                    <a href="https://github.com/varunsd16-del" target="_blank" rel="noopener" aria-label="GitHub">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
-                    </a>
-                    <a href="mailto:varun.sd16@gmail.com" aria-label="Email">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                            <path d="M22 7L12 13L2 7" />
-                        </svg>
-                    </a>
-                </div>
+                <p class="footer-text">&copy; VARUN SD &mdash; SOFTWARE ENGINEER / AI BUILDER</p>
+                <a href="Varun_SD_SDE_Resume.pdf" target="_blank" class="footer-resume-link">DOWNLOAD RESUME PDF ↗</a>
             </div>
         </div>
     </footer>
@@ -596,4 +788,4 @@
     <script src="js/main.js"></script>
 </body>
 
-</html>
+</html>
